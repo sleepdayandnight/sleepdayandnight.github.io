@@ -1,4 +1,4 @@
-# 全局
+﻿# 全局
 theme_color: '#158cb6' # 主题色：取自 banner 照片里的湖水
 show_customize_theme_color_picker: true # 允许访客自定义主题色
 darkmode_autoswitch: false # 跟随系统深浅色
@@ -30,13 +30,13 @@ banner_background_color_type: 'shape-primary'
 # 侧栏
 sidebar_banner_title: ''
 sidebar_banner_subtitle: ''
-sidebar_announcement: '研究笔记、课程笔记，以及 CTF / 电子数据取证 writeup。'
+sidebar_announcement: ''
 leftbar_menu:
   首页: /
   归档: /archives
   分类: /categories
   标签: /tags
-sidebar_auther_image: '/images/banner.jpg'
+sidebar_auther_image: '/images/avatar.jpg'
 sidebar_auther_name: 'May'
 leftbar_author_links:
   GitHub: https://github.com/sleepdayandnight
@@ -111,7 +111,7 @@ custom_html_head: |
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(6,28,40,.62) 0%, rgba(6,28,40,.18) 42%, rgba(6,28,40,.10) 62%, rgba(6,28,40,.58) 100%);
+      background: linear-gradient(180deg, rgba(6,28,40,.55) 0%, rgba(6,28,40,.38) 36%, rgba(6,28,40,.30) 62%, rgba(6,28,40,.55) 100%);
       pointer-events: none;
     }
     #banner .banner-container { position: relative; z-index: 1; }

@@ -27,7 +27,7 @@ tags:
 
 ## 任务2——小任务
 
-这个找的朋友协助完成的，总觉得翻墙，男孩会比女孩更早接触（雾，这个词用的还挺好的，有一种被困在自家大院很久，直到某一天突然有了能力/渠道/anything else，于是终于翻过一围高墙，然后看到更广、更纷杂的世界。当地域这种东西不再成为获取更多信息的阻碍，获取世界的真实面目的来源，似乎可以自己来获取的第一手资料。<br>跑题了。<br>贴一张，问chat有关于代码审计的知识吧。<br>![Chat问题截图](https://sleepdayandnight.github.io/image/Chat_question.png)
+这个找的朋友协助完成的，总觉得翻墙，男孩会比女孩更早接触（雾，这个词用的还挺好的，有一种被困在自家大院很久，直到某一天突然有了能力/渠道/anything else，于是终于翻过一围高墙，然后看到更广、更纷杂的世界。当地域这种东西不再成为获取更多信息的阻碍，获取世界的真实面目的来源，似乎可以自己来获取的第一手资料。<br>跑题了。<br>贴一张，问chat有关于代码审计的知识吧。<br>![Chat问题截图](/images/posts/image/Chat_question.png)
 
 ## 任务3——搭建博客
 
@@ -35,7 +35,7 @@ tags:
 
 ## 任务4——安装虚拟机
 
-因为我蛮早之前就有要接触这个领域的意愿了，所以去年就安装好了虚拟机，具体教程看的b站视频<br>[安装ubuntu](https://blog.csdn.net/KRISNAT/article/details/124100113?ops_request_misc=%257B%2522request%255Fid%2522%253A%252212b2b81bf6ff6e6aefea55a336b23544%2522%252C%2522scm%2522%253A%252220140713.130102334..%2522%257D&request_id=12b2b81bf6ff6e6aefea55a336b23544&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~top_positive~default-1-124100113-null-null.142%5Ev102%5Epc_search_result_base8&utm_term=ubuntu%E5%AE%89%E8%A3%85&spm=1018.2226.3001.4187)可以看这个<br>![ubuntu](https://sleepdayandnight.github.io/image/ubuntu.png)
+因为我蛮早之前就有要接触这个领域的意愿了，所以去年就安装好了虚拟机，具体教程看的b站视频<br>[安装ubuntu](https://blog.csdn.net/KRISNAT/article/details/124100113?ops_request_misc=%257B%2522request%255Fid%2522%253A%252212b2b81bf6ff6e6aefea55a336b23544%2522%252C%2522scm%2522%253A%252220140713.130102334..%2522%257D&request_id=12b2b81bf6ff6e6aefea55a336b23544&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~top_positive~default-1-124100113-null-null.142%5Ev102%5Epc_search_result_base8&utm_term=ubuntu%E5%AE%89%E8%A3%85&spm=1018.2226.3001.4187)可以看这个<br>![ubuntu](/images/posts/image/ubuntu.png)
 
 ## 任务5——学会使用VScode
 
@@ -47,4 +47,4 @@ my_str = 10400874617859432610723437735825230748786977
 print(libnum.n2s(my_str))
 ```
 
-的结果吧<br>![结果](https://sleepdayandnight.github.io/image/welcomefafu.png)
+的结果吧<br>![结果](/images/posts/image/welcomefafu.png)
