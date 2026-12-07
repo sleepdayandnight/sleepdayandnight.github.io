@@ -1,4 +1,4 @@
-﻿# 全局
+# 全局
 theme_color: '#158cb6' # 主题色：取自 banner 照片里的湖水
 show_customize_theme_color_picker: true # 允许访客自定义主题色
 darkmode_autoswitch: false # 跟随系统深浅色
@@ -118,6 +118,11 @@ custom_html_head: |
     .banner-title, .banner-subtitle {
       color: #fff;
       text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 8px 28px rgba(0,0,0,.45);
+    }
+    /* 侧栏目录不要从单词中间断行 */
+    #leftbar_catalog .index-link {
+      word-break: normal;
+      overflow-wrap: break-word;
     }
   </style>
 custom_html_foot: ''
