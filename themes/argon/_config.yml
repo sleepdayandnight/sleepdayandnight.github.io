@@ -1,0 +1,157 @@
+﻿# 全局
+theme_color: '#158cb6' # 主题色：取自 banner 照片里的湖水
+show_customize_theme_color_picker: true # 允许访客自定义主题色
+darkmode_autoswitch: false # 跟随系统深浅色
+enable_amoled_dark: false
+card_radius: 4
+card_shadow: small
+font: sans-serif
+enable_headroom: true
+
+# 顶栏
+toolbar_icon: ''
+toolbar_icon_link: ''
+toolbar_title: "May's world"
+toolbar_menu:
+  首页: /
+  归档: /archives
+  分类: /categories
+  标签: /tags
+
+# Banner
+banner_title: "May's world"
+enable_banner_title_typing_effect: false
+theme.banner_typing_effect_interval: 100
+banner_subtitle: 'AI 安全 · 大模型与智能体安全'
+banner_background_url: '/images/banner.jpg'
+banner_background_hide_shapes: true
+banner_background_color_type: 'shape-primary'
+
+# 侧栏
+sidebar_banner_title: ''
+sidebar_banner_subtitle: ''
+sidebar_announcement: '研究笔记、课程笔记，以及 CTF / 电子数据取证 writeup。'
+leftbar_menu:
+  首页: /
+  归档: /archives
+  分类: /categories
+  标签: /tags
+sidebar_auther_image: '/images/banner.jpg'
+sidebar_auther_name: 'May'
+leftbar_author_links:
+  GitHub: https://github.com/sleepdayandnight
+  队友请就位: https://sleepdayandnight.github.io/team-ready/
+leftbar_friend_links: {}
+show_headindex_number: false
+
+# 文章
+excerpt: true
+first_image_as_thumbnail: false
+article_meta: time|categories|readingtime
+reading_speed_cn: 300
+reading_speed_en: 160
+donate_qrcode_url: ''
+additional_content_after_post: ''
+article_header_style: default
+
+# 背景
+page_background_url: ''
+page_background_dark_url: ''
+page_background_opacity: 1
+transparent_banner: true
+show_toolbar_mask: false
+
+# 浮动操作按钮
+fab_show_darkmode_button: true
+fab_show_settings_button: true
+fab_show_gotocomment_button: false
+
+# 平滑滚动
+smoothscroll: 1
+
+# Zoomify
+enable_zoomify: true
+zoomify_duration: 200
+zoomify_easing: cubic-bezier(0.4,0,0,1)
+zoomify_scale: 0.9
+
+# Lazyload
+enable_lazyload: true
+lazyload_threshold: 800
+lazyload_effect: fadeIn
+lazyload_loading_style: 1
+
+# Pangu.js
+enable_pangu: true
+
+# 其他
+pjax_disabled: false
+enable_into_article_animation: false
+enable_mobile_scale: false
+
+# 页脚
+footer_html: 'Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> & <a href="https://github.com/solstice23/hexo-theme-argon" target="_blank" rel="noopener">Argon</a>'
+
+# 数学公式
+math_render: mathjax3
+mathjax_cdn_url: //cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js
+argon_mathjax_v2_cdn_url: //cdn.jsdelivr.net/npm/mathjax@2.7.5/MathJax.js?config=TeX-AMS_HTML
+katex_cdn_url: //cdn.jsdelivr.net/npm/katex@0.11.1/dist/
+
+# 代码高亮
+enable_code_highlight: true
+code_theme: vs2015
+
+# 脚本
+custom_html_head: |
+  <style>
+    /* banner 照片上压一层暗色渐变，保证标题可读 */
+    #banner { position: relative; }
+    #banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6,28,40,.62) 0%, rgba(6,28,40,.18) 42%, rgba(6,28,40,.10) 62%, rgba(6,28,40,.58) 100%);
+      pointer-events: none;
+    }
+    #banner .banner-container { position: relative; z-index: 1; }
+    .banner-title, .banner-subtitle {
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 8px 28px rgba(0,0,0,.45);
+    }
+  </style>
+custom_html_foot: ''
+
+# 评论（暂不开启）
+gitalk:
+  enable: false
+  owner: ''
+  repo: ''
+  admin: ''
+  clientID: ''
+  clientSecret: ''
+giscus:
+  enable: false
+  repo: ''
+  repo_id: ''
+  category: ''
+  category_id: ''
+  mapping: 'pathname'
+  input_position: 'top'
+  theme: 'light'
+  lang: 'zh-CN'
+waline:
+  enable: false
+  server_url: ''
+twikoo:
+  enable: false
+  envID: ' '
+  lang: 'zh-CN'
+
+# 分析
+baidu_analytics:
+  enable: false
+  id: ''
+gtag:
+  enable: false
+  id: ''

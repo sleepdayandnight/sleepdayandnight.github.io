@@ -1,0 +1,7 @@
+<% if (is_home() && (!page.current || page.current === 1)) { %>
+	<%- partial('_partial/intro-card') %>
+<% } %>
+<% page.posts.each(function(post){ %>
+	<%- partial('_partial/content-preview', {post: post}) %>
+<% }) %>
+<%- partial('_partial/pagination', {page: page}) %>

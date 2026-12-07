@@ -1,0 +1,83 @@
+# Hexo 站点配置
+# 生成后的静态页面由 GitHub Actions 部署到 sleepdayandnight.github.io
+
+title: "May's world"
+subtitle: 'AI 安全 / 大模型与智能体安全'
+description: 'May 的研究博客：AI 安全评测、红队测试、隐私攻击与防御、安全智能体，以及 CTF / 电子数据取证笔记。'
+keywords: AI安全,大模型安全,智能体安全,红队,安全评测,越狱,Guardrail,电子数据取证,CTF
+author:
+  name: May
+  link: https://github.com/sleepdayandnight
+language: zh-CN
+timezone: Asia/Shanghai
+
+url: https://sleepdayandnight.github.io
+root: /
+permalink: :year/:month/:day/:title/
+permalink_defaults:
+
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+highlight:
+  enable: false
+  line_number: false
+  auto_detect: false
+  tab_replace: ''
+
+default_category: 未分类
+category_map:
+tag_map:
+
+index_generator:
+  path: ''
+  per_page: 8
+  order_by: -date
+
+archive_generator:
+  enabled: true
+  per_page: 0
+  yearly: true
+  monthly: false
+  daily: false
+
+category_generator:
+  per_page: 0
+  enable_index_page: true
+
+tag_generator:
+  per_page: 0
+
+theme: argon
+
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html
+
+sitemap:
+  path: sitemap.xml
+
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20

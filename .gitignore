@@ -1,0 +1,15 @@
+# Hexo
+node_modules/
+public/
+db.json
+*.log
+
+# 构建产物 / 本地环境
+.deploy*/
+.deploy_git/
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/
+.idea/
