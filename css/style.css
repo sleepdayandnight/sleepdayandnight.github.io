@@ -1231,3 +1231,22 @@ hr {
 .post-tag:hover a {
   color: #202020;
 }
+
+/* --- site tweaks ---------------------------------------------------------
+   Long paths and inline code inside generated post tables otherwise spill
+   over into the neighbouring column (table-layout: fixed). */
+.post-content table th,
+.post-content table td {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.post-content table code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the wide ASCII diagrams scrollable instead of breaking the page. */
+.post-content pre {
+  max-width: 100%;
+}

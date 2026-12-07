@@ -1,28 +1,49 @@
-# 队友请就位
+# May's world
 
-大学生破冰活动的大屏主持端和手机参与端。GitHub Pages 托管页面，Supabase Realtime 同步抽色、匿名便签和点赞。
+个人站点：<https://sleepdayandnight.github.io/>。主页是研究简介，全部文章在 `/archives/`。
 
-## 发布前设置
+## 我做什么
 
-1. 在 [Supabase](https://supabase.com/) 用 GitHub 账号或邮箱创建项目。
-2. 打开项目左侧的 SQL Editor，新建查询，完整粘贴并运行 `supabase-setup.sql`。如果之前运行过，直接再次运行即可；脚本已支持重复执行。
-3. 到 Project Settings 的 API 页面，复制 Project URL 和 anon public key。
-4. 将它们填到 `supabase-config.js` 的 `url` 和 `anonKey` 中。不要使用 `service_role` key。
-5. 在 Database 的 Replication 页面确认 `rooms`、`players`、`notes` 和 `task_claims` 已加入 `supabase_realtime` 发布。
-6. 将本文件夹推送到 GitHub 仓库，在 Pages 设置中选择从 `main` 分支根目录发布。
+AI 安全（AI Security）/ 可信 AI（Trustworthy AI）下面的「大模型与智能体安全」：AI 安全评测、红队测试、隐私攻击与防御、安全智能体。说白了，就是用安全攻防的方法论去审计和加固 AI 系统。
 
-发布后的大屏地址是 `https://你的用户名.github.io/仓库名/`。大屏自动生成手机参与端二维码；手机访问同一地址附加 `?mode=join` 即可进入。每次首次打开大屏，会生成一个新的活动房间编号。
+- **大方向**：AI 安全 / 可信 AI
+- **子方向**：大模型安全与隐私、智能体安全（Agent Security）、AI 红队与安全评测（AI Red Teaming / Safety Evaluation）、隐私攻击测量、AI 生成内容检测与溯源
+- **关键词**：越狱防御、成员推理攻击、多模态安全基准、自主安全智能体、Guardrail、AI 取证
 
-## 手机任务核验
+## 站点结构
 
-进入手机端后，先填写昵称并抽取颜色，系统会自动生成一张匿名活动身份卡。主持人在“请问可不可以”页面点击“开始 15 分钟”，同学在手机任务列表中点击“发起核验”，把一次性 6 位验证码展示给伙伴。伙伴在自己手机对应的任务输入框填写验证码并点击“确认”，任务才会计入队伍统计和个人前三名。每个任务只能核验一次，同一伙伴不能重复确认同一人的多个任务；验证码 3 分钟内有效且只能使用一次，双方必须是不同的活动身份。
+本仓库是 **Hexo + Frame 主题生成后的静态页面**，由 GitHub Pages 从 `main` 分支根目录直接发布。
 
-任务核验需要再次运行更新后的 `supabase-setup.sql`，并在 Supabase 的 Replication 页面确认 `task_claims` 已开启。网页端只使用 publishable/anon key，不要填写 service_role key。
+```
+.
+├── index.html      # 主页：研究简介
+├── archives/       # 文章归档
+├── 2025/ 2026/     # 文章页，按 YYYY/MM/DD/slug/ 组织
+├── tags/           # 标签页
+├── css/ fonts/ js/ icon/ image/
+└── README.md
+```
 
-## 图片
+> ⚠️ 仓库里没有 `_config.yml` / `source/`，Hexo 工程不在本仓库。改内容有两条路：直接改生成后的 HTML（改完即可推送），或者在本地 Hexo 工程里改源文件、`hexo generate` 后覆盖过来。改 HTML 时注意 `css/style.css` 里现有的类名（`.post-content`、`.post-list`、`.profile` 等），别另起一套样式。
 
-把看图复刻的参考照片放入 `assets/photos/`，然后在 `index.html` 中把对应图片地址改为 `assets/photos/文件名.jpg`。
+## 文章
 
-## 隐私
+| 日期 | 标题 | 链接 |
+|---|---|---|
+| 2026-11-06 | 盗卡链路推演：从讲座现场到盗刷（红队视角） | [/2026/11/06/card-theft-chain-red-team/](https://sleepdayandnight.github.io/2026/11/06/card-theft-chain-red-team/) |
+| 2026-11-06 | 团体案三层结构推演 | [/2026/11/06/group-case-three-layers/](https://sleepdayandnight.github.io/2026/11/06/group-case-three-layers/) |
+| 2026-10-22 | 服务器取证笔记：RAID、网站重构与 Web 服务配置 | [/2026/10/22/server-forensics-raid-and-site-rebuild/](https://sleepdayandnight.github.io/2026/10/22/server-forensics-raid-and-site-rebuild/) |
+| 2026-01-20 | BUUCTF-Reverse方向复现 | [/2026/01/20/BUUCTF-Reverse方向复现/](https://sleepdayandnight.github.io/2026/01/20/BUUCTF-Reverse%E6%96%B9%E5%90%91%E5%A4%8D%E7%8E%B0/) |
+| 2025-11-04 | web-writeup | [/2025/11/04/web-writeup/](https://sleepdayandnight.github.io/2025/11/04/web-writeup/) |
+| 2025-11-02 | reverse方向任务 | [/2025/11/02/reverse方向任务/](https://sleepdayandnight.github.io/2025/11/02/reverse%E6%96%B9%E5%90%91%E4%BB%BB%E5%8A%A1/) |
+| 2025-10-27 | web方向任务 | [/2025/10/27/web方向任务/](https://sleepdayandnight.github.io/2025/10/27/web%E6%96%B9%E5%90%91%E4%BB%BB%E5%8A%A1/) |
+| 2025-10-26 | 基础任务 | [/2025/10/26/基础任务/](https://sleepdayandnight.github.io/2025/10/26/%E5%9F%BA%E7%A1%80%E4%BB%BB%E5%8A%A1/) |
+| 2025-10-13 | "hello world！" —— 我的第一篇博客 | [/2025/10/13/firstblog/](https://sleepdayandnight.github.io/2025/10/13/firstblog/) |
 
-昵称只用于手机端确认个人抽色和提交记录。大屏只显示队伍颜色、人数、匿名便签内容与点赞数。
+## 项目
+
+- **队友请就位** —— 网安新生破冰活动的大屏主持端 + 手机参与端，独立项目站点：<https://sleepdayandnight.github.io/team-ready/>，代码在 [sleepdayandnight/team-ready](https://github.com/sleepdayandnight/team-ready)。
+
+## 发布
+
+推送到 `main` 即生效（Pages 源：分支 `main`、目录 `/`，没有构建步骤）。新增文章要同时改两处：`YYYY/MM/DD/<slug>/index.html` 和 `archives/index.html`，并把上一篇的 `Prev` / 下一篇的 `Next` 接上。

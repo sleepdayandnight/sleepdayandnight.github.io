@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta name="author" content="May">
+
+
+
+
+
+
+
+<title>服务器取证笔记：RAID、网站重构与 Web 服务配置 | May&#39;s world</title>
+
+
+
+    <link rel="icon" href="/favicon.ico">
+
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto+Mono&display=swap');
+</style>
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/menu.js"></script>
+    
+
+
+
+
+
+
+
+
+
+
+  <meta name="generator" content="Hexo 8.0.0"></head>
+  <body>
+    <div class="mask-border">
+    </div>
+
+    <div class="wrapper">
+
+      <div class="header">
+  <div class="flex-container">
+    <div class="header-inner">
+      <div class="site-brand-container">
+        <a href="/">
+          
+            May&#39;s world
+          
+        </a>
+      </div>
+      <div id="menu-btn" class="menu-btn" onclick="toggleMenu()">
+        Menu
+      </div>
+      <nav class="site-nav">
+        <ul class="menu-list">
+          
+            
+              <li class="menu-item">
+                <a href="/">Home</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/archives/">Archive</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/categories/gallery/">Gallery</a>
+              </li> 
+                   
+          
+          
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="/js/menu.js"></script>
+
+
+              <div class="main">
+        <div class="flex-container">
+          <article id="post">
+
+  
+    <div class="post-head">
+    <div class="post-info">
+        <div class="tag-list">
+            
+        </div>
+        <div class="post-title">
+            
+            
+                服务器取证笔记：RAID、网站重构与 Web 服务配置
+            
+            
+        </div>
+        <span class="post-date">
+            10月 22, 2026
+        </span>
+    </div>
+    <div class="post-img">
+        
+            <div class="h-line-primary"></div>
+              
+    </div>
+</div>
+    <div class="post-content">
+    <blockquote><p>服务器取证里绕不开的三件事：存储、网站重构、服务配置。这篇把 RAID 级别、重构网站的几条路、Apache / Nginx / SSH 的分工和常见配置文件位置整理在一起，方便赛中翻。</p></blockquote>
+<h2><span id="RAID">RAID</span></h2>
+<p>RAID（独立磁盘冗余阵列）是一种把多块硬盘组合成一个逻辑单元的技术，用来提升性能、增加容量或是提供数据冗余。</p>
+<ul><li><strong>冗余</strong>：多存或是多备份文件，坏盘时可将剩下的信息恢复；为了容错而额外增加信息 / 空间。</li></ul>
+<p>RAID 常见级别以及选择：</p>
+<div class="block-table"><table><thead><tr><th>RAID 级别</th><th>简单叙述</th><th>用于</th></tr></thead><tbody><tr><td>RAID 0</td><td>数据条带化，无校验</td><td>临时，可丢失</td></tr><tr><td>RAID 1</td><td>数据镜像，无校验</td><td>系统和容量小</td></tr><tr><td>RAID 3</td><td>数据条带化读写，校验信息存放于专用硬盘</td><td>——</td></tr><tr><td>RAID 5</td><td>数据条带化，校验信息分布式存放</td><td>兼顾容量和安全</td></tr><tr><td>RAID 6</td><td>数据条带化，分布式校验并提供两级冗余</td><td>性能与安全</td></tr></tbody></table></div>
+<p>RAID 5 / 6 有校验功能，校验块是同一水平其他数据做异或运算的结果。</p>
+<p>几个容易混的概念：</p>
+<ul><li><strong>分区</strong>：在物理硬盘上划分的独立逻辑区域。</li><li><strong>分块</strong>：将一个分区分成多个大小相等的、地址相邻的块。</li><li><strong>条带</strong>：同一个磁盘阵列上，多个磁盘驱动器上同一位置的分块。</li><li><strong>热备份</strong>：热备盘平时不提供冗余，坏盘时自动顶替故障盘的位置；系统用镜像复制（RAID 1）或校验反算（RAID 5 / 6）把数据重建到热备盘上，让阵列恢复冗余。重建的结果等于原数据，过程不一定是复制。</li></ul>
+<h2><span id="网站重构">网站重构</span></h2>
+<p>服务器取证里通常需要重构网站，这样才有助于分析网站里的数据。（其实不重构也可以，直接翻源码，但效率非常低，还容易遗漏。）</p>
+<p>所以一般都会重构网站，并且要登录网站管理员用户——这一步需要翻找后端的登录代码去绕过。</p>
+<p>就我目前的见识，重构网站大概有这几个考点：</p>
+<ul><li>利用宝塔重构网站</li><li>利用 Docker 重构网站</li><li>利用 K8S 重构网站</li><li>手动重构网站</li></ul>
+<h3><span id="为什么老是见到-Linux？">为什么老是见到 Linux？</span></h3>
+<p>出题人更青睐 Linux 系统：组件清晰，配置文件是纯文本，更考察取证能力——配置文件、分析源码、网站重构。</p>
+<h3><span id="Apache2、Nginx、SSH-是什么？">Apache2、Nginx、SSH 是什么？</span></h3>
+<p>它们都属于服务器软件。</p>
+<p><strong>Apache2 / Nginx</strong>：Web 服务器，接受浏览器请求并返回页面内容。找到相关配置文件，就能还原网络环境。Apache 对动态页面（PHP）支持简单；Nginx 更适合静态文件或者作为反向代理。<strong>两者同时运行的情况也会出现。</strong></p>
+<p><strong>SSH</strong>：加密远程管理通道，可远程登录服务器进行操作。Linux 上常见 OpenSSH。SSH 的登录日志（谁在什么时候从哪个 IP 连进来）是还原服务器操作历史的关键证据。</p>
+<h3><span id="一般搭建网站的配置文件">一般搭建网站的配置文件</span></h3>
+<p>通常需要配置的信息：</p>
+<ul><li>网站根目录路径</li><li>域名（server_name）</li><li>网站监听端口（80 / 443）</li><li>HTTPS 证书路径（ssl_certificate、ssl_certificate_key）</li><li>反向代理或负载均衡（可选）</li><li>数据库连接信息（主机名、用户名、密码）</li><li>PHP 版本及运行模式（FPM / CGI）</li></ul>
+<div class="block-table"><table><thead><tr><th>配置内容</th><th>示例文件路径</th><th>说明</th></tr></thead><tbody><tr><td>Web 服务器配置</td><td>/etc/nginx/nginx.conf、/etc/nginx/conf.d/your_site.conf</td><td>配置域名、端口、站点目录、反向代理、SSL 等</td></tr><tr><td>数据库配置</td><td>/etc/mysql/my.cnf</td><td>设置数据库端口、编码、存储路径等</td></tr><tr><td>PHP 配置</td><td>/etc/php.ini 或 /etc/php/8.2/fpm/php.ini</td><td>调整时区、内存限制、上传文件大小、错误日志等</td></tr><tr><td>虚拟主机配置</td><td>/etc/nginx/conf.d/site.conf</td><td>对应每个站点的独立配置（server 块）</td></tr><tr><td>防火墙配置</td><td>iptables、firewalld</td><td>放行 80 / 443 端口等</td></tr><tr><td>系统服务配置</td><td>/etc/systemd/system/</td><td>控制网站相关服务开机自启</td></tr></tbody></table></div>
+<blockquote><p>上表路径只是常见发行版的默认位置，实际以检材为准。先定位软件与版本，再顺藤摸瓜找配置。</p></blockquote>
+</div> 
+
+<script>
+    window.onload = detectors();
+</script>
+    <div class="post-footer">
+    <div class="h-line-primary"></div>
+    <nav class="post-nav">
+        <div class="prev-item">
+            
+                <div class="icon arrow-left"></div>
+                <div class="post-link">
+                  <a href="/2026/11/06/group-case-three-layers/">Prev</a>
+                </div>  
+            
+        </div>
+        <div class="next-item">
+            
+                <div class="icon arrow-right"></div>
+                <div class="post-link">
+                  <a href="/2026/01/20/BUUCTF-Reverse%E6%96%B9%E5%90%91%E5%A4%8D%E7%8E%B0/">Next</a>  
+                </div>  
+            
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="post-comment">
+
+     
+
+     
+    
+
+</div>
+     
+  
+</article>
+        </div>
+      </div>
+      
+      <div class="footer">
+    <div class="flex-container">
+        <div class="footer-text">
+            
+            
+            
+                Powered by <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> & <a target="_blank" rel="noopener" href="https://github.com/zoeingwingkei/frame/">Frame</a>
+                
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    
+    
+
+  </body>
+</html>
