@@ -90,7 +90,7 @@ enable_into_article_animation: false
 enable_mobile_scale: false
 
 # 页脚
-footer_html: 'Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> & <a href="https://github.com/solstice23/hexo-theme-argon" target="_blank" rel="noopener">Argon</a>'
+footer_html: ''
 
 # 数学公式
 math_render: mathjax3
