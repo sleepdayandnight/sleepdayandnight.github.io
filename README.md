@@ -18,6 +18,7 @@
 ├── package.json             # 依赖与 hexo 版本
 ├── source/
 │   ├── _posts/              # 文章（Markdown）
+│   ├── projects/            # 「项目」页（/projects/）
 │   └── images/              # banner.jpg（主页大图）、avatar.jpg（头像）
 ├── themes/argon/            # Argon 主题（仓库内自带，含少量本地改动，见下）
 ├── .github/workflows/deploy.yml   # 构建 + 部署到 GitHub Pages
@@ -61,7 +62,7 @@ tags:
 `themes/argon` 是原样放进仓库的，只改了三处，更新主题时记得同步：
 
 1. **`layout/_partial/intro-card.ejs`**（新增）+ `layout/index.ejs`：首页置顶的「研究简介」卡片，只在第一页显示。
-2. **`_config.yml`**：主题色 `#158cb6`（取自 banner 照片的湖水）、banner 与侧栏配置、`custom_html_head` 里给 banner 图加的暗色渐变。
+2. **`_config.yml`**：主题色 `#158cb6`（取自 banner 照片的湖水）、banner 与侧栏配置、顶栏与侧栏菜单新增「项目」、`custom_html_head` 里给 banner 图加的暗色渐变。
 3. **`scripts/functions.js`**：`getexcerpt` 先解码 HTML 实体再截断，避免摘要里出现 `&#x2F;` 这种半截实体。
 
 ## 相关项目

@@ -17,6 +17,7 @@ toolbar_menu:
   归档: /archives
   分类: /categories
   标签: /tags
+  项目: /projects
 
 # Banner
 banner_title: "May's world"
@@ -36,6 +37,7 @@ leftbar_menu:
   归档: /archives
   分类: /categories
   标签: /tags
+  项目: /projects
 sidebar_auther_image: '/images/avatar.jpg'
 sidebar_auther_name: 'May'
 leftbar_author_links:
