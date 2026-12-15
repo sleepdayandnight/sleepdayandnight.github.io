@@ -1,0 +1,47 @@
+<%
+  var content = page.content || '';
+  var heading = content.match(/^\s*<h1[^>]*>([\s\S]*?)<\/h1>/);
+  if (heading) {
+    var headingText = heading[1].replace(/<[^>]+>/g, '').trim();
+    if (headingText === (page.title || '').trim()) {
+      content = content.slice(heading[0].length);
+    }
+  }
+  var tocHtml = '';
+  if (content) {
+    tocHtml = toc(content, { list_number: false, class: 'post-toc-list', min_depth: 2, max_depth: 2 });
+  }
+%>
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><%= page.title %></h1>
+    <div class="post-meta">
+      <time datetime="<%= page.date.toISOString() %>"><%= page.date.format('YYYY-MM-DD') %></time>
+      <% if (page.categories && page.categories.length) { %>
+        <% page.categories.each(function (cat) { %>
+        <a class="post-category" href="<%= url_for(cat.path) %>"><%= cat.name %></a>
+        <% }); %>
+      <% } %>
+    </div>
+  </header>
+
+  <% if (tocHtml) { %>
+  <details class="post-toc">
+    <summary>目录</summary>
+    <%- tocHtml %>
+  </details>
+  <% } %>
+
+  <div class="post-content"><%- content %></div>
+
+  <footer class="post-footer">
+    <% if (page.tags && page.tags.length) { %>
+    <div class="post-tags">
+      <% page.tags.each(function (tag) { %>
+      <a class="tag" href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
+      <% }); %>
+    </div>
+    <% } %>
+    <p class="post-back"><a href="<%= url_for('/archives/') %>">← 返回全部笔记</a></p>
+  </footer>
+</article>

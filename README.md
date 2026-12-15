@@ -1,6 +1,6 @@
 # May's world
 
-个人博客：<https://sleepdayandnight.github.io/>。Hexo + [Argon](https://github.com/solstice23/hexo-theme-argon)（WordPress 版 Argon 的官方 Hexo 移植），推送到 `main` 由 GitHub Actions 自动构建并部署到 Pages。
+个人博客：<https://sleepdayandnight.github.io/>。Hexo + 自建的科研风主题（`themes/research/`），推送到 `main` 由 GitHub Actions 自动构建并部署到 Pages。
 
 ## 我做什么
 
@@ -17,13 +17,14 @@
 
 ```
 .
-├── _config.yml              # Hexo 站点配置（标题、永久链接、生成器）
+├── _config.yml              # Hexo 站点配置（标题、永久链接、生成器、首页简介 profile）
 ├── package.json             # 依赖与 hexo 版本
 ├── source/
 │   ├── _posts/              # 文章（Markdown）
 │   ├── projects/            # 「项目」页（/projects/）
-│   └── images/              # banner.jpg（主页大图）、avatar.jpg（头像）
-├── themes/argon/            # Argon 主题（仓库内自带，含少量本地改动，见下）
+│   └── images/              # 文章图片（banner.jpg / avatar.jpg 是旧主题留下的）
+├── themes/research/         # 当前使用的科研风主题
+├── themes/argon/            # 旧主题（未启用，保留备用）
 ├── .github/workflows/deploy.yml   # 构建 + 部署到 GitHub Pages
 └── public/                  # 生成结果，Git 忽略
 ```
@@ -58,15 +59,19 @@ tags:
 正文……（可以插 `<!-- more -->` 控制首页摘要）
 ```
 
-分类与标签会自动生成 `/categories/`、`/tags/` 页面，文章卡片上的分类/标签也是自动读 front-matter 的。
+分类与标签会自动生成 `/categories/`、`/tags/` 页面，文章页的分类/标签也是自动读 front-matter 的。
 
-## 主题的本地改动
+## 主题
 
-`themes/argon` 是原样放进仓库的，只改了三处，更新主题时记得同步：
+当前启用的是自建的 `themes/research/`：白底、无横幅和头像、单栏窄阅读宽度、衬线标题。旧的 Argon 主题保留在 `themes/argon/`，未启用。
 
-1. **`layout/_partial/intro-card.ejs`**（新增）+ `layout/index.ejs`：首页置顶的「研究简介」卡片，只在第一页显示。
-2. **`_config.yml`**：主题色 `#158cb6`（取自 banner 照片的湖水）、banner 与侧栏配置、顶栏与侧栏菜单新增「项目」、`custom_html_head` 里给 banner 图加的暗色渐变。
-3. **`scripts/functions.js`**：`getexcerpt` 先解码 HTML 实体再截断，避免摘要里出现 `&#x2F;` 这种半截实体。
+几个常改的地方：
+
+- 首页的「简介 / 研究方向 / 项目」在 `_config.yml` 的 `profile` 里；
+- 导航菜单在 `themes/research/_config.yml` 的 `menu` 里；
+- 站点标题、副标题、GitHub 链接在 `_config.yml` 顶部；
+- 分类 / 标签总览页由 `scripts/taxonomy.js` 生成；
+- 数学公式由主题配置里的 `mathjax: true` 控制，默认开启。
 
 ## 相关项目
 

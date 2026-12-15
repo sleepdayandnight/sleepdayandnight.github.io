@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="<%= url_for('/') %>"><%= config.title %></a>
+    <nav class="site-nav" aria-label="主导航">
+      <%
+        var menu = theme.menu || {};
+        Object.keys(menu).forEach(function (label) {
+          var url = menu[label];
+          var external = /^https?:\/\//.test(url);
+          var href = external ? url : url_for(url);
+          var cls = is_current(url) ? ' is-active' : '';
+      %>
+      <a class="<%= cls.trim() %>" href="<%= href %>"<% if (external) { %> target="_blank" rel="noopener"<% } %>><%= label %></a>
+      <% }); %>
+      <% if (config.author && config.author.link) { %>
+      <a class="site-nav-external" href="<%= config.author.link %>" target="_blank" rel="noopener">GitHub</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

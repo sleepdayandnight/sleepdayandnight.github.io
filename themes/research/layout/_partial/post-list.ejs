@@ -1,0 +1,8 @@
+<ul class="note-list">
+  <% posts.sort('date', -1).each(function (post) { %>
+  <li class="note-item">
+    <time class="note-date" datetime="<%= post.date.toISOString() %>"><%= post.date.format('YYYY-MM-DD') %></time>
+    <a class="note-title" href="<%= url_for(post.path) %>"><%= post.title %></a>
+  </li>
+  <% }); %>
+</ul>

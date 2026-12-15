@@ -1,0 +1,48 @@
+<%
+  var siteTitle = config.title || 'May';
+  var docTitle = siteTitle;
+  if (is_post()) {
+    docTitle = page.title + ' · ' + siteTitle;
+  } else if (is_category()) {
+    docTitle = '分类 · ' + (page.category || '') + ' · ' + siteTitle;
+  } else if (is_tag()) {
+    docTitle = '标签 · ' + (page.tag || '') + ' · ' + siteTitle;
+  } else if (is_archive()) {
+    docTitle = '笔记 · ' + siteTitle;
+  } else if (page.title) {
+    docTitle = page.title + ' · ' + siteTitle;
+  }
+  var desc = page.description || config.description || '';
+%>
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= docTitle %></title>
+  <meta name="description" content="<%= desc %>">
+  <link rel="icon" href="<%= url_for('/favicon.svg') %>" type="image/svg+xml">
+  <link rel="stylesheet" href="<%= url_for('/css/style.css') %>">
+  <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%= url_for('/atom.xml') %>">
+  <% if (theme.mathjax) { %>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <% } %>
+</head>
+<body>
+  <%- partial('_partial/header') %>
+  <main class="site-main">
+    <div class="container">
+      <%- body %>
+    </div>
+  </main>
+  <%- partial('_partial/footer') %>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<%
+  var profile = config.profile || {};
+  var about = profile.about || [];
+  var interests = profile.interests || [];
+  var otherInterests = profile.other_interests;
+  var projects = profile.projects || [];
+  var latest = site.posts.sort('date', -1).limit(5);
+%>
+<article class="home">
+  <header class="home-hero">
+    <h1 class="home-name"><%= config.author.name || config.title %></h1>
+    <p class="home-tagline"><%= config.subtitle || '' %></p>
+    <p class="home-links">
+      <% if (config.author && config.author.link) { %>
+      <a href="<%= config.author.link %>" target="_blank" rel="noopener">GitHub</a>
+      <% } %>
+      <a href="<%= url_for('/atom.xml') %>">RSS</a>
+    </p>
+  </header>
+
+  <% if (about.length) { %>
+  <section class="home-section">
+    <h2>简介</h2>
+    <div class="prose">
+      <% about.forEach(function (text) { %>
+      <p><%= text %></p>
+      <% }); %>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (interests.length || otherInterests) { %>
+  <section class="home-section">
+    <h2>研究方向</h2>
+    <% if (interests.length) { %>
+    <p class="interest-label">想进一步了解的子方向</p>
+    <ul class="interest-list">
+      <% interests.forEach(function (item) { %>
+      <li><%= item %></li>
+      <% }); %>
+    </ul>
+    <% } %>
+    <% if (otherInterests) { %>
+    <p class="interest-other">其他感兴趣方向：<%= otherInterests %></p>
+    <% } %>
+  </section>
+  <% } %>
+
+  <section class="home-section">
+    <div class="section-head">
+      <h2>近期笔记</h2>
+      <a class="section-link" href="<%= url_for('/archives/') %>">全部笔记 →</a>
+    </div>
+    <ul class="note-list">
+      <% latest.each(function (post) { %>
+      <li class="note-item">
+        <time class="note-date" datetime="<%= post.date.toISOString() %>"><%= post.date.format('YYYY-MM-DD') %></time>
+        <a class="note-title" href="<%= url_for(post.path) %>"><%= post.title %></a>
+      </li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <% if (projects.length) { %>
+  <section class="home-section">
+    <div class="section-head">
+      <h2>项目</h2>
+      <a class="section-link" href="<%= url_for('/projects/') %>">更多 →</a>
+    </div>
+    <ul class="project-list">
+      <% projects.forEach(function (p) { %>
+      <li class="project-item">
+        <a class="project-name" href="<%= /^https?:\/\//.test(p.url) ? p.url : url_for(p.url) %>"<% if (/^https?:\/\//.test(p.url)) { %> target="_blank" rel="noopener"<% } %>><%= p.name %></a>
+        <span class="project-desc"><%= p.description || '' %></span>
+      </li>
+      <% }); %>
+    </ul>
+  </section>
+  <% } %>
+</article>

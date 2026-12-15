@@ -1,0 +1,11 @@
+# 科研风主题配置
+
+menu:
+  首页: /
+  笔记: /archives/
+  项目: /projects/
+  分类: /categories/
+  标签: /tags/
+
+# 是否加载 MathJax 3（在 Markdown 里写 $...$ / $$...$$ 时用）
+mathjax: true
