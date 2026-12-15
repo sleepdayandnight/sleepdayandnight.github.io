@@ -28,7 +28,7 @@
 }
 
 html {
-  font-size: 17px;
+  font-size: 19px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -901,7 +901,7 @@ img {
 
 @media (max-width: 720px) {
   html {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .site-header-inner {
