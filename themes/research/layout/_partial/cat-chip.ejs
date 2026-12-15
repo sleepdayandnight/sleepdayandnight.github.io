@@ -5,11 +5,11 @@
       if (!catName) catName = c.name;
     });
   }
-  var palette = ['blue', 'teal', 'amber', 'rose', 'violet'];
+  var palette = ['1', '2', '3', '4'];
   var hash = 0;
   for (var i = 0; i < catName.length; i++) {
     hash = (hash * 31 + catName.charCodeAt(i)) >>> 0;
   }
   var colorClass = catName ? palette[hash % palette.length] : '';
 %>
-<% if (catName) { %><span class="note-cat cat-<%= colorClass %>"><%= catName %></span><% } %>
+<% if (catName) { %><span class="note-cat tone-<%= colorClass %>"><%= catName %></span><% } %>
