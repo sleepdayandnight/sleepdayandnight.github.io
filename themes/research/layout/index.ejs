@@ -19,7 +19,7 @@
   </header>
 
   <% if (about.length) { %>
-  <section class="home-section">
+  <section class="home-section section-about">
     <h2>简介</h2>
     <div class="prose">
       <% about.forEach(function (text) { %>
@@ -30,7 +30,7 @@
   <% } %>
 
   <% if (interests.length || otherInterests) { %>
-  <section class="home-section">
+  <section class="home-section section-research">
     <h2>研究方向</h2>
     <% if (interests.length) { %>
     <p class="interest-label">想进一步了解的子方向</p>
@@ -46,7 +46,7 @@
   </section>
   <% } %>
 
-  <section class="home-section">
+  <section class="home-section section-notes">
     <div class="section-head">
       <h2>近期笔记</h2>
       <a class="section-link" href="<%= url_for('/archives/') %>">全部笔记 →</a>
@@ -55,14 +55,17 @@
       <% latest.each(function (post) { %>
       <li class="note-item">
         <time class="note-date" datetime="<%= post.date.toISOString() %>"><%= post.date.format('YYYY-MM-DD') %></time>
-        <a class="note-title" href="<%= url_for(post.path) %>"><%= post.title %></a>
+        <div class="note-main">
+          <a class="note-title" href="<%= url_for(post.path) %>"><%= post.title %></a>
+          <%- partial('_partial/cat-chip', { post: post }) %>
+        </div>
       </li>
       <% }); %>
     </ul>
   </section>
 
   <% if (projects.length) { %>
-  <section class="home-section">
+  <section class="home-section section-projects">
     <div class="section-head">
       <h2>项目</h2>
       <a class="section-link" href="<%= url_for('/projects/') %>">更多 →</a>

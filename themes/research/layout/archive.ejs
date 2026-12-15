@@ -14,7 +14,10 @@
   <% page.posts.sort('date', -1).each(function (post) { %>
   <li class="note-item">
     <time class="note-date" datetime="<%= post.date.toISOString() %>"><%= post.date.format('YYYY-MM-DD') %></time>
-    <a class="note-title" href="<%= url_for(post.path) %>"><%= post.title %></a>
+    <div class="note-main">
+      <a class="note-title" href="<%= url_for(post.path) %>"><%= post.title %></a>
+      <%- partial('_partial/cat-chip', { post: post }) %>
+    </div>
   </li>
   <% }); %>
 </ul>
@@ -38,7 +41,10 @@
     <% byYear[year].forEach(function (post) { %>
     <li class="note-item">
       <time class="note-date" datetime="<%= post.date.toISOString() %>"><%= post.date.format('MM-DD') %></time>
-      <a class="note-title" href="<%= url_for(post.path) %>"><%= post.title %></a>
+      <div class="note-main">
+        <a class="note-title" href="<%= url_for(post.path) %>"><%= post.title %></a>
+        <%- partial('_partial/cat-chip', { post: post }) %>
+      </div>
     </li>
     <% }); %>
   </ul>
