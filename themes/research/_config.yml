@@ -6,6 +6,7 @@ menu:
   项目: /projects/
   分类: /categories/
   标签: /tags/
+  Agent 审计: https://github.com/sleepdayandnight/agent-security-audit-lab
 
 # 是否加载 MathJax 3（在 Markdown 里写 $...$ / $$...$$ 时用）
 mathjax: true

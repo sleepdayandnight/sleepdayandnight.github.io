@@ -79,4 +79,5 @@ tags:
 
 ## 相关项目
 
+- **AI Agent 辅助安全分析实践**：<https://github.com/sleepdayandnight/agent-security-audit-lab> —— Java / Python 代码静态审计 + 受限 Agent 复核。
 - **队友请就位**（网安新生破冰活动）：<https://sleepdayandnight.github.io/team-ready/>，代码在 [sleepdayandnight/team-ready](https://github.com/sleepdayandnight/team-ready)。
