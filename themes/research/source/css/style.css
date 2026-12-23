@@ -50,7 +50,7 @@
 }
 
 html {
-  font-size: 20.5px;
+  font-size: 19.5px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -1021,7 +1021,7 @@ strong {
 
 @media (max-width: 720px) {
   html {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .site-header-inner {
