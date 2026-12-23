@@ -40,7 +40,7 @@
   --serif: "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "Times New Roman", serif;
   --sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  --max: 860px;
+  --max: 940px;
 }
 
 *,
@@ -50,7 +50,7 @@
 }
 
 html {
-  font-size: 21px;
+  font-size: 20.5px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -176,6 +176,10 @@ strong {
   max-width: var(--max);
   margin: 0 auto;
   padding: 58px 24px 88px;
+}
+
+.container-wide {
+  max-width: 1180px;
 }
 
 /* Home */
@@ -544,9 +548,82 @@ strong {
 
 /* Post */
 
+.post-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 46px;
+  align-items: start;
+}
+
 .post {
-  max-width: 740px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
+  min-width: 0;
+}
+
+.post-sidebar {
+  position: sticky;
+  top: 88px;
+}
+
+.post-sidebar-inner {
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  padding: 2px 4px 4px 14px;
+  border-left: 1px solid var(--line);
+}
+
+.post-sidebar-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-700);
+  margin-bottom: 0.55rem;
+}
+
+.post-sidebar-toc {
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.post-sidebar-toc ol {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.post-sidebar-toc .post-toc-list-child {
+  margin: 0.15rem 0;
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--line-soft);
+}
+
+.post-sidebar-toc li {
+  margin: 0.18rem 0;
+  list-style: none;
+}
+
+.post-sidebar-toc a {
+  color: var(--muted);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.post-sidebar-toc .post-toc-list-level-3 a {
+  font-size: 0.74rem;
+}
+
+.post-sidebar-toc a:hover {
+  color: var(--ink-700);
+}
+
+.post-sidebar-toc a.is-active {
+  color: var(--ink-800);
+  font-weight: 600;
+}
+
+.post-toc-mobile {
+  display: none;
 }
 
 .post-header {
@@ -923,6 +1000,25 @@ strong {
 
 /* Responsive */
 
+@media (max-width: 1024px) {
+  .post-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .post-sidebar {
+    display: none;
+  }
+
+  .post-toc-mobile {
+    display: block;
+  }
+
+  .container-wide {
+    max-width: var(--max);
+  }
+}
+
 @media (max-width: 720px) {
   html {
     font-size: 20px;
@@ -985,7 +1081,8 @@ strong {
 @media print {
   .site-header,
   .site-footer,
-  .post-toc {
+  .post-toc,
+  .post-sidebar {
     display: none;
   }
 
