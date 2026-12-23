@@ -1,6 +1,6 @@
 ---
 title: "成员推断初步学习：MIA 与 ML-Leaks 论文阅读及小复现"
-date: 2026-12-15 20:30:00
+date: 2026-11-30 20:30:00
 categories:
   - AI安全
 tags:

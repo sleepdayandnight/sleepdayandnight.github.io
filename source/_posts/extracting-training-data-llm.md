@@ -1,6 +1,6 @@
 ---
 title: "从模型输出反推训练数据：USENIX Security 2021《Extracting Training Data from Large Language Models》阅读笔记"
-date: 2026-06-15 10:00:00
+date: 2026-12-13 10:00:00
 categories:
   - AI安全
 tags:
@@ -14,7 +14,7 @@ tags:
 > **原文**：<https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting> ｜ arXiv：<https://arxiv.org/abs/2012.07805> ｜ 代码：<https://github.com/ftramer/LM_Memorization>
 > **笔记类型**：阅读笔记（未做复现；文末附 canary 复现方案）
 > **研读重点**：从模型输出**反推训练数据**的实证攻击方法，以及**大模型隐私风险的测量思路**——如何把"隐私"从形容词变成可测的数（详见第九节）
-> **阅读日期**：2026-12-21
+> **阅读日期**：2026-12-13
 >
 > **标记约定**：`[原文]` 论文明确陈述；`[判断]` 我的推理与评价；未标记处为整理或转述。
 >
